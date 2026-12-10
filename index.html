@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A disposable Supabase and hosting rehearsal.">
+<title>Builder Day Rehearsal</title>
+<style>
+  body { font: 1.1rem system-ui; margin: 0; background: #101c25; color: #f4f9ff; }
+  main { max-width: 36rem; margin: 12vh auto; padding: 2rem; }
+  button { font: inherit; padding: .7rem 1.1rem; border: 0; border-radius: .5rem; background: #b1f4c2; color: #14261b; cursor: pointer; }
+  #status { min-height: 3rem; }
+</style>
+<main>
+  <h1>Builder Day Rehearsal</h1>
+  <p>Check the live connection to the Supabase sandbox.</p>
+  <button type="button" id="check">Check connection</button>
+  <p role="status" id="status"></p>
+</main>
+<script src="./check.js" defer></script>
+</html>
