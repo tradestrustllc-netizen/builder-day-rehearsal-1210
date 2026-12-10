@@ -1,5 +1,6 @@
 const button = document.querySelector('#check');
 const status = document.querySelector('#status');
+const checkedAt = document.querySelector('#checked-at');
 const endpoint = 'https://wupstfaxcngjtovqunvk.supabase.co';
 const publishableKey = 'sb_publishable_nj89X2dOJvHIK773jkP-vw_zehyF_NQ';
 
@@ -14,6 +15,7 @@ button.addEventListener('click', async () => {
     if (!response.ok) throw new Error('Supabase returned HTTP ' + response.status);
     await response.json();
     status.textContent = 'Supabase Auth responded.';
+    checkedAt.textContent = 'Last successful check: ' + new Date().toLocaleTimeString();
   } catch (error) {
     status.textContent = error.message;
   } finally {
