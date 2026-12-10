@@ -13,7 +13,10 @@ button.addEventListener('click', async () => {
       signal: AbortSignal.timeout(10000)
     });
     if (!response.ok) throw new Error('Supabase returned HTTP ' + response.status);
-    await response.json();
+    const settings = await response.json();
+    if (!settings.external || typeof settings.external !== 'object') {
+      throw new Error('Supabase returned an unexpected response.');
+    }
     status.textContent = 'Supabase Auth responded.';
     checkedAt.textContent = 'Last successful check: ' + new Date().toLocaleTimeString();
   } catch (error) {
